@@ -1,10 +1,8 @@
-<?xml version="1.0"?>
-
+<?xml version="1.0" ?>
 <!--
   This file contains all supported config elements & attributes with
   default values.
 -->
-
 <labwc_config>
 
   <core>
@@ -26,25 +24,25 @@
     <keepBorder>yes</keepBorder>
     <dropShadows>no</dropShadows>
     <font place="ActiveWindow">
-      <name>IosevkaTermSlab Nerd Font</name>
+      <name>JetBrains monow</name>
       <size>10</size>
       <slant>italic</slant>
       <weight>normal</weight>
     </font>
     <font place="InactiveWindow">
-      <name>IosevkaTermSlab Nerd Font</name>
+      <name>JetBrains mono</name>
       <size>10</size>
       <slant>italic</slant>
       <weight>normal</weight>
     </font>
     <font place="MenuItem">
-      <name>IosevkaTermSlab Nerd Font</name>
+      <name>JetBrains mono</name>
       <size>10</size>
       <slant>normal</slant>
       <weight>normal</weight>
     </font>
     <font place="OnScreenDisplay">
-      <name>IosevkaTermSlab Nerd Font</name>
+      <name>JetBrains mono</name>
       <size>10</size>
       <slant>normal</slant>
       <weight>normal</weight>
@@ -55,7 +53,13 @@
     Just as for window-rules, 'identifier' relates to app_id for native Wayland
     windows and WM_CLASS for XWayland clients.
   -->
-  <windowSwitcher show="yes" preview="yes" outlines="yes" allWorkspaces="no">
+  <windowSwitcher
+        show="yes"
+        style="thumbnail"
+        preview="yes"
+        outlines="yes"
+        allWorkspaces="yes"
+    >
     <fields>
       <field content="type" width="25%" />
       <field content="trimmed_identifier" width="25%" />
@@ -158,9 +162,8 @@
   -->
   <desktops>
     <popupTime>1000</popupTime>
-    <names>
-      <name>Default</name>
-    </names>
+    <number>5</number>
+    <prefix>ws</prefix>
   </desktops>
 
   <!--
@@ -207,17 +210,35 @@
     <numlock>on</numlock>
     <layoutScope>global</layoutScope>
     <repeatRate>25</repeatRate>
-    <repeatDelay>600</repeatDelay>
+    <repeatDelay>600</repeatDelay>\
+    <keybind key="W-q">
+      <action name="Close" />
+    </keybind>
+    <keybind key="W-Page_Up">
+      <action name="GoToDesktop" to="left" wrap="yes" />
+    </keybind>
+    <keybind key="W-Page_Down">
+      <action name="GoToDesktop" to="right" wrap="yes" />
+    </keybind>
+    <keybind key="W-a">
+      <action name="Iconify" />
+    </keybind>
+    <keybind key="W-S-f">
+      <action name="ToggleFullscreen" />
+    </keybind>
     <keybind key="A-Tab">
       <action name="NextWindow" />
     </keybind>
     <keybind key="W-Return">
       <action name="Execute" command="kitty" />
     </keybind>
+    <keybind key="W-t">
+      <action name="Execute" command="ghostty" />
+    </keybind>
     <keybind key="A-F4">
       <action name="Close" />
     </keybind>
-    <keybind key="W-a">
+    <keybind key="W-f">
       <action name="ToggleMaximize" />
     </keybind>
     <keybind key="A-Left">
@@ -248,34 +269,43 @@
       <action name="ShowMenu" menu="client-menu" />
     </keybind>
     <keybind key="XF86_AudioLowerVolume">
-      <action name="Execute" command="amixer sset Master 5%-" />
+      <action name="Execute" command="swayosd-client --output-volume -5" />
     </keybind>
     <keybind key="XF86_AudioRaiseVolume">
-      <action name="Execute" command="amixer sset Master 5%+" />
+      <action name="Execute" command="swayosd-client --output-volume 5" />
     </keybind>
     <keybind key="XF86_AudioMute">
-      <action name="Execute" command="amixer sset Master toggle" />
+      <action
+                name="Execute"
+                command="swayosd-client --output-volume mute-toggle"
+            />
+    </keybind>
+    <keybind key="XF86_AudioMicMute">
+      <action
+                name="Execute"
+                command="swayosd-client --input-volume mute-toggle"
+            />
     </keybind>
     <keybind key="XF86_MonBrightnessUp">
-      <action name="Execute" command="brightnessctl set +10%" />
+      <action name="Execute" command="swayosd-client --brightness +5" />
     </keybind>
     <keybind key="XF86_MonBrightnessDown">
-      <action name="Execute" command="brightnessctl set 10%-" />
+      <action name="Execute" command="swayosd-client --brightness -5" />
     </keybind>
-    <keybind key="W-S-s">
-      <action name="Execute" command="sh ~/.config/screenshot.sh" />
+    <keybind key="Print">
+      <action name="Execute" command="sh ~/.config/labwc/screenshoot.sh" />
     </keybind>
-    <keybind key="W-l">
+    <keybind key="W-A-l">
       <action name="Execute" command="sh ~/.config/LSWallpaper.sh" />
     </keybind>
     <keybind key="W-Space">
       <action name="Execute" command="nwg-drawer" />
     </keybind>
+    <keybind key="W-d">
+      <action name="Execute" command="rofi -show drun" />
+    </keybind>
     <keybind key="C-S-Escape">
       <action name="Execute" command="resources" />
-    </keybind>
-    <keybind key="W-F">
-      <action name="Execute" command="caja" />
     </keybind>
   <!-- SnapToRegion via W-Numpad -->
   <!--
@@ -546,34 +576,34 @@
   -->
   <libinput>
     <device category="default">
-      <naturalScroll></naturalScroll>
-      <leftHanded></leftHanded>
-      <pointerSpeed></pointerSpeed>
+      <naturalScroll />
+      <leftHanded />
+      <pointerSpeed />
       <accelProfile>flat</accelProfile>
       <tap>yes</tap>
-      <tapButtonMap></tapButtonMap>
-      <tapAndDrag></tapAndDrag>
-      <dragLock></dragLock>
-      <middleEmulation></middleEmulation>
-      <disableWhileTyping></disableWhileTyping>
-      <clickMethod></clickMethod>
-      <sendEventsMode></sendEventsMode>
-      <calibrationMatrix></calibrationMatrix>
+      <tapButtonMap />
+      <tapAndDrag />
+      <dragLock />
+      <middleEmulation />
+      <disableWhileTyping>no</disableWhileTyping>
+      <clickMethod />
+      <sendEventsMode />
+      <calibrationMatrix />
     </device>
     <device category="touchpad">
       <naturalScroll>yes</naturalScroll>
-      <leftHanded></leftHanded>
-      <pointerSpeed></pointerSpeed>
+      <leftHanded />
+      <pointerSpeed />
       <accelProfile>adaptive</accelProfile>
       <tap>yes</tap>
-      <tapButtonMap></tapButtonMap>
-      <tapAndDrag></tapAndDrag>
-      <dragLock></dragLock>
-      <middleEmulation></middleEmulation>
-      <disableWhileTyping></disableWhileTyping>
-      <clickMethod></clickMethod>
-      <sendEventsMode></sendEventsMode>
-      <calibrationMatrix></calibrationMatrix>
+      <tapButtonMap />
+      <tapAndDrag />
+      <dragLock />
+      <middleEmulation />
+      <disableWhileTyping>no</disableWhileTyping>
+      <clickMethod />
+      <sendEventsMode />
+      <calibrationMatrix />
     </device>
   </libinput>
 

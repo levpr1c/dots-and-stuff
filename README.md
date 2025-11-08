@@ -1,5 +1,6 @@
+nah i need to change some this
 <div align='center'>
-  
+
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=IosevkaTermSlab+Nerd+Font&size=40&pause=1000&color=D5C4A1&center=true&vCenter=true&random=false&width=435&height=75&lines=my+labwc+rice+files)](https://git.io/typing-svg)
 
 My personal gruvbox-themed Arch Linux + labwc rice
@@ -62,7 +63,7 @@ My personal gruvbox-themed Arch Linux + labwc rice
 
 # Notes
 - You may want to configure kanshi for your own display config.
-- You may also have to adjust padding of lockscreen login prompt depending on your screen resolution. For ≤1080p users, adjusting the padding is a must as it will overlap with the media player or in some cases, prevent gtklock from starting due to the login prompt being out of bounds. 
+- You may also have to adjust padding of lockscreen login prompt depending on your screen resolution. For ≤1080p users, adjusting the padding is a must as it will overlap with the media player or in some cases, prevent gtklock from starting due to the login prompt being out of bounds.
 - **These dotfiles are constantly changing and improving. If you really want to keep updated with my changes, it'd probably be wiser to just symlink the subdirectories to your ~/.config folder and just git pull periodically. (needs testing on my end but should work)**
 
 # Getting Started
@@ -78,4 +79,4 @@ cd ~/dots-and-stuff
 cp -r chrome ~/.mozilla/firefox/*default-release/
 ```
 
-Spotify and spicetify may be installed manually; theme will be applied upon running `spicetify apply` for first time. 
+Spotify and spicetify may be installed manually; theme will be applied upon running `spicetify apply` for first time.

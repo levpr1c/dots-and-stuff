@@ -5,7 +5,7 @@ window {
 /* search entry */
 entry {
     background-color: rgba (0, 0, 0, 0.2);
-    font-family: IosevkaTermSlab Nerd Font;
+    font-family: Noto sans mono;
 }
 
 button {
@@ -13,12 +13,11 @@ button {
     border: none;
     border-radius: 8px;
     box-shadow: none;
-    font-family: IosevkaTermSlab Nerd Font;
+    font-family: Noto sans mono;
 }
 
-
 button:hover {
-    background-color: rgba (168, 153, 132, 0.3); 
+    background-color: rgba (168, 153, 132, 0.3);
 }
 
 #category-button:hover {
@@ -28,7 +27,7 @@ button:hover {
 
 /* in case you wanted to give category buttons a different look */
 #category-button {
-    margin: 0px 8px 0px 8px;
+    margin: 0px 5px 0px 5px;
     padding: 0 1em;
     background: #282828;
     border: 2px solid #45403d;
@@ -38,11 +37,11 @@ button:hover {
 
 #pinned-box {
     padding-bottom: 5px;
-    border-bottom: 1px dotted gray
+    border-bottom: 1px dotted gray;
 }
 
 #files-box {
     padding: 5px;
     border: 1px dotted gray;
-    border-radius: 0px
+    border-radius: 0px;
 }

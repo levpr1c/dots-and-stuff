@@ -1,0 +1,9 @@
+window {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+#window-box {
+    padding: 64px;
+    /*border: rgba(235, 219, 178, 1) 3px solid; */
+}
